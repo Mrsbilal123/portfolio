@@ -67,7 +67,7 @@ const Contact = () => {
   const stats = [
     {
       icon: FaClock,
-      value: '< 24 hrs',
+      value: '24 hrs',
       label: 'Response Time'
     },
     {

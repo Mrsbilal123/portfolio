@@ -7,6 +7,7 @@ import Registration from "./pages/Registration";
 import Contact from "./pages/Contact";
 import Login from "./pages/Login";
 import About from "./pages/About";
+import Navbar from "./components/Navbar";
 
 const App = () => {
   return (

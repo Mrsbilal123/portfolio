@@ -73,6 +73,7 @@ const Hero = () => {
                   "Frontend Developer",
                   "Web Developer",
                   "Creative Developer"
+                   
                 ]}
                 typeSpeed={50}
                 backSpeed={35}
