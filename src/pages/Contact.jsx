@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react'
-import Navbar from '../components/Navbar'
+
 
 import {
   FaEnvelope,
@@ -128,7 +128,6 @@ const Contact = () => {
 
     <>
 
-      <Navbar />
 
       <main className='relative w-full min-h-screen bg-[#0a0612] text-white px-4 py-16 md:py-20 overflow-hidden'>
 

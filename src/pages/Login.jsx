@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react'
-import Navbar from '../Components/Navbar'
+
 
 import {
   FaEnvelope,
@@ -116,7 +116,7 @@ const Login = () => {
 
   return (
     <>
-      <Navbar />
+      
 
       <main className="relative min-h-screen overflow-hidden bg-[#080b14] text-white px-5 sm:px-8 py-16 md:py-24">
 

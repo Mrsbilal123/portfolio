@@ -1,23 +1,18 @@
-
 import React from 'react'
 import Hero from "../components/Hero";
 import Main from "../components/Main";
-import Newsletter from "../components/Newsletter";
 import Cards from "../components/Cards";
-import Footer from "../components/Footer";
-import Navbar from "../components/Navbar";
+import Newsletter from "../components/Newsletter";
 
-const Home = () => {
-  return (
-    <>
-      <Navbar />
-      <Hero />
-      <Main />
-      <Newsletter />
-      <Cards />
-      <Footer />
-    </>
-  )
-}
+
+const Home = () => (
+  <>
+    <Hero />
+    <Main />
+    <Cards />
+    <Newsletter />
+    
+  </>
+)
 
 export default Home;

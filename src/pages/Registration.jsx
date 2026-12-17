@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react'
-import Navbar from '../components/Navbar'
+
 
 import {
   FaUser,
@@ -98,7 +98,7 @@ const Registration = () => {
 
   return (
     <>
-      <Navbar />
+    
 
       <main className="relative min-h-screen overflow-hidden bg-[#0a0612] text-white px-5 sm:px-8 py-16 md:py-24">
 

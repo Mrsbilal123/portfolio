@@ -1,6 +1,6 @@
 
 import React from 'react'
-import Navbar from '../components/Navbar'
+
 
 import {
   FaGraduationCap,
@@ -97,7 +97,6 @@ const About = () => {
 
     <>
 
-      <Navbar />
 
       <main className="relative bg-[#0a0612] min-h-screen text-white overflow-hidden">
 
