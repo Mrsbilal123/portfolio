@@ -1,6 +1,4 @@
-
 import React, { useState } from 'react'
-
 
 import {
   FaEnvelope,
@@ -19,6 +17,10 @@ import {
   FaComments,
   FaArrowRight
 } from 'react-icons/fa'
+
+// Fonts: JetBrains Mono + Syne must be added in index.html
+const mono = "font-['JetBrains_Mono',monospace]"
+const display = "font-['Syne',sans-serif]"
 
 const Contact = () => {
 
@@ -64,54 +66,76 @@ const Contact = () => {
     setTimeout(() => setSuccess(false), 5000)
   }
 
+  // Accent classes are written in full so Tailwind can see them
   const stats = [
     {
       icon: FaClock,
       value: '24 hrs',
-      label: 'Response Time'
+      label: 'Response Time',
+      color: 'text-[#B6FF3B]',
+      hover: 'hover:border-[#B6FF3B]/50'
     },
     {
       icon: FaGlobe,
       value: 'Worldwide',
-      label: 'Availability'
+      label: 'Availability',
+      color: 'text-[#3BE8FF]',
+      hover: 'hover:border-[#3BE8FF]/50'
     },
     {
       icon: FaHandshake,
       value: '1+',
-      label: 'Projects'
+      label: 'Projects',
+      color: 'text-[#FF5C7A]',
+      hover: 'hover:border-[#FF5C7A]/50'
     },
     {
       icon: FaComments,
       value: 'EN / UR / PA',
-      label: 'Languages'
+      label: 'Languages',
+      color: 'text-[#B6FF3B]',
+      hover: 'hover:border-[#B6FF3B]/50'
     }
   ]
 
+  // EDIT: put your real email and phone number here
   const contactInfo = [
     {
       icon: FaEnvelope,
       title: 'Email Address',
       value: 'your-email@example.com',
-      href: 'mailto:your-email@example.com'
+      href: 'mailto:your-email@example.com',
+      color: 'text-[#B6FF3B]',
+      bg: 'bg-[#B6FF3B]/10',
+      border: 'border-[#B6FF3B]/30',
+      hover: 'hover:border-[#B6FF3B]/50'
     },
     {
       icon: FaPhoneAlt,
       title: 'Phone Number',
       value: '+92 XXX XXXXXXX',
-      href: 'tel:+92XXXXXXXXXX'
+      href: 'tel:+92XXXXXXXXXX',
+      color: 'text-[#3BE8FF]',
+      bg: 'bg-[#3BE8FF]/10',
+      border: 'border-[#3BE8FF]/30',
+      hover: 'hover:border-[#3BE8FF]/50'
     },
     {
       icon: FaMapMarkerAlt,
       title: 'Location',
       value: 'Pakistan',
-      href: null
+      href: null,
+      color: 'text-[#FF5C7A]',
+      bg: 'bg-[#FF5C7A]/10',
+      border: 'border-[#FF5C7A]/30',
+      hover: 'hover:border-[#FF5C7A]/50'
     }
   ]
 
   const socials = [
-    { icon: FaGithub, label: 'GitHub', href: '#' },
-    { icon: FaLinkedin, label: 'LinkedIn', href: '#' },
-    { icon: FaTwitter, label: 'Twitter', href: '#' }
+    { icon: FaGithub, label: 'GitHub', href: '#', color: 'text-[#B6FF3B]', hover: 'hover:border-[#B6FF3B]/60' },
+    { icon: FaLinkedin, label: 'LinkedIn', href: '#', color: 'text-[#3BE8FF]', hover: 'hover:border-[#3BE8FF]/60' },
+    { icon: FaTwitter, label: 'Twitter', href: '#', color: 'text-[#FF5C7A]', hover: 'hover:border-[#FF5C7A]/60' }
   ]
 
   const benefits = [
@@ -122,31 +146,33 @@ const Contact = () => {
   ]
 
   const inputStyle =
-    'w-full bg-[#110a1d] border border-violet-400/15 rounded-xl px-4 py-3.5 text-white placeholder-violet-200/30 outline-none transition-all duration-300 focus:border-violet-400/60 focus:bg-[#180d29] focus:shadow-[0_0_20px_rgba(139,92,246,0.12)]'
+    'w-full bg-[#07090A] border border-[#2A3539] rounded-xl px-4 py-3.5 text-sm text-[#E9F1EC] placeholder-[#8FA39A] outline-none transition-all duration-300 focus:border-[#B6FF3B]/70 focus:shadow-[0_0_20px_rgba(182,255,59,0.15)]'
+
+  const labelStyle = `block text-sm text-[#E9F1EC]/85 ${mono}`
 
   return (
 
     <>
 
-
-      <main className='relative w-full min-h-screen bg-[#0a0612] text-white px-4 py-16 md:py-20 overflow-hidden'>
+      <main className='relative w-full min-h-screen bg-[#07090A] text-[#E9F1EC] px-4 md:px-8 py-16 md:py-20 overflow-hidden'>
 
         {/* Background Effects */}
 
-        <div className='absolute top-20 left-0 w-96 h-96 bg-violet-600/15 blur-[130px] rounded-full pointer-events-none'></div>
+        <div className='absolute top-20 -left-20 w-96 h-96 bg-[#B6FF3B]/[0.09] blur-[130px] rounded-full pointer-events-none'></div>
 
-        <div className='absolute top-[35%] right-0 w-96 h-96 bg-fuchsia-600/15 blur-[130px] rounded-full pointer-events-none'></div>
-
-        <div className='absolute bottom-0 left-1/3 w-96 h-96 bg-cyan-500/[0.06] blur-[140px] rounded-full pointer-events-none'></div>
+        <div className='absolute top-[35%] -right-20 w-96 h-96 bg-[#3BE8FF]/[0.09] blur-[130px] rounded-full pointer-events-none'></div>
 
         {/* Grid Pattern */}
 
         <div
-          className='absolute inset-0 opacity-[0.025] pointer-events-none'
+          aria-hidden='true'
+          className='absolute inset-0 pointer-events-none'
           style={{
-            backgroundImage: `linear-gradient(rgba(168,85,247,0.5) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(168,85,247,0.5) 1px, transparent 1px)`,
-            backgroundSize: '60px 60px'
+            backgroundImage: `linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)`,
+            backgroundSize: '56px 56px',
+            WebkitMaskImage: 'radial-gradient(ellipse at 50% 15%, #000 20%, transparent 70%)',
+            maskImage: 'radial-gradient(ellipse at 50% 15%, #000 20%, transparent 70%)'
           }}
         ></div>
 
@@ -154,25 +180,23 @@ const Contact = () => {
 
           {/* Heading */}
 
-          <div className='text-center max-w-3xl mx-auto'>
+          <div className='max-w-3xl mx-auto md:mx-0 text-center md:text-left'>
 
-            <p className='text-xs uppercase tracking-[5px] text-violet-300/50 font-bold mb-6'>
-              Contact / Get In Touch
+            <p className={`text-sm text-[#B6FF3B] font-bold mb-6 ${mono}`}>
+              contact / get_in_touch
             </p>
 
-            <h1 className='text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-tight'>
+            <h1 className={`text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-[-0.04em] leading-[1.04] ${display}`}>
 
               Let's Start a
 
-              <span className='block mt-2 bg-gradient-to-r from-violet-300 via-fuchsia-300 to-pink-300 bg-clip-text text-transparent'>
+              <span className='block mt-2 text-[#B6FF3B]'>
                 Conversation.
               </span>
 
             </h1>
 
-            <div className='w-20 h-[3px] bg-gradient-to-r from-violet-500 to-fuchsia-500 mx-auto mt-7 rounded-full shadow-[0_0_15px_rgba(168,85,247,0.6)]'></div>
-
-            <p className='text-violet-200/50 mt-7 leading-8 max-w-2xl mx-auto'>
+            <p className='text-[#9DB0A7] mt-7 leading-8 max-w-2xl mx-auto md:mx-0'>
               Have an idea, a project, or an opportunity?
               I'd love to hear about it. Let's connect and
               create something meaningful together.
@@ -193,18 +217,16 @@ const Contact = () => {
 
                 <div
                   key={i}
-                  className='group relative overflow-hidden bg-gradient-to-br from-[#180e29] to-[#10091b] border border-violet-400/15 rounded-2xl p-5 text-center hover:border-violet-400/50 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(139,92,246,0.15)] transition-all duration-300'
+                  className={`group relative overflow-hidden bg-[#0E1214] border border-[#1D2528] rounded-2xl p-5 text-center ${stat.hover} hover:-translate-y-2 transition-all duration-300`}
                 >
 
-                  <div className='absolute top-0 right-0 w-20 h-20 bg-violet-500/10 blur-2xl rounded-full'></div>
+                  <Icon aria-hidden='true' className={`mx-auto ${stat.color} text-xl mb-4 group-hover:scale-110 transition-transform duration-300`} />
 
-                  <Icon className='relative mx-auto text-violet-300 text-xl mb-4 group-hover:text-fuchsia-300 transition-colors duration-300' />
-
-                  <h3 className='text-lg font-bold text-white'>
+                  <p className={`text-lg font-bold text-[#E9F1EC] ${mono}`}>
                     {stat.value}
-                  </h3>
+                  </p>
 
-                  <p className='text-[10px] text-violet-300/40 uppercase tracking-[2px] mt-2'>
+                  <p className={`text-[11px] text-[#8FA39A] uppercase tracking-[2px] mt-2 ${mono}`}>
                     {stat.label}
                   </p>
 
@@ -229,15 +251,15 @@ const Contact = () => {
 
               {/* Contact Information */}
 
-              <div className='relative overflow-hidden bg-gradient-to-br from-[#180e29] to-[#0e0819] border border-violet-400/20 rounded-2xl p-6 md:p-8 shadow-[0_0_40px_rgba(139,92,246,0.06)]'>
+              <div className='relative overflow-hidden bg-[#0E1214] border border-[#1D2528] rounded-3xl p-6 md:p-8'>
 
-                <div className='absolute top-0 right-0 w-40 h-40 bg-violet-500/10 blur-[80px] rounded-full pointer-events-none'></div>
+                <div className='absolute -top-10 -right-10 w-48 h-48 bg-[#B6FF3B]/[0.10] blur-[80px] rounded-full pointer-events-none'></div>
 
-                <p className='relative text-xs uppercase tracking-[4px] text-violet-300/50 mb-3'>
-                  Contact Details
+                <p className={`relative text-xs text-[#8FA39A] mb-3 ${mono}`}>
+                  {'// contact_details'}
                 </p>
 
-                <h2 className='relative text-2xl font-bold mb-8'>
+                <h2 className={`relative text-3xl font-extrabold tracking-[-0.03em] mb-8 ${display}`}>
                   Let's Connect.
                 </h2>
 
@@ -254,10 +276,10 @@ const Contact = () => {
                       <Wrapper
                         key={i}
                         {...(item.href ? { href: item.href } : {})}
-                        className='flex items-center gap-4 p-4 bg-[#0c0715]/80 border border-violet-400/10 rounded-xl hover:border-violet-400/40 hover:bg-violet-500/[0.06] transition-all duration-300 group'
+                        className={`flex items-center gap-4 p-4 bg-[#0B0F11] border border-[#1D2528] rounded-xl ${item.hover} transition-all duration-300 group`}
                       >
 
-                        <div className='w-11 h-11 flex items-center justify-center bg-violet-500/10 border border-violet-400/20 rounded-lg text-violet-300 group-hover:bg-gradient-to-br group-hover:from-violet-500 group-hover:to-fuchsia-500 group-hover:text-white transition-all duration-300 flex-shrink-0'>
+                        <div className={`w-11 h-11 flex items-center justify-center ${item.bg} border ${item.border} rounded-lg ${item.color} group-hover:scale-110 transition-all duration-300 flex-shrink-0`}>
 
                           <Icon size={17} />
 
@@ -265,11 +287,11 @@ const Contact = () => {
 
                         <div className='min-w-0'>
 
-                          <p className='text-xs text-violet-300/40 mb-1'>
+                          <p className={`text-xs text-[#8FA39A] mb-1 ${mono}`}>
                             {item.title}
                           </p>
 
-                          <p className='text-sm text-violet-100 font-medium break-all'>
+                          <p className='text-sm text-[#E9F1EC] font-medium break-all'>
                             {item.value}
                           </p>
 
@@ -286,10 +308,10 @@ const Contact = () => {
 
                 {/* Social Media */}
 
-                <div className='relative mt-8 pt-7 border-t border-violet-400/15'>
+                <div className='relative mt-8 pt-7 border-t border-[#1D2528]'>
 
-                  <p className='text-xs uppercase tracking-[3px] text-violet-300/50 mb-5'>
-                    Find Me Online
+                  <p className={`text-xs text-[#8FA39A] mb-5 ${mono}`}>
+                    {'// find_me_online'}
                   </p>
 
                   <div className='flex gap-3'>
@@ -306,7 +328,7 @@ const Contact = () => {
                           aria-label={social.label}
                           target='_blank'
                           rel='noreferrer'
-                          className='w-11 h-11 flex items-center justify-center rounded-xl bg-violet-500/10 border border-violet-400/20 text-violet-300 hover:text-white hover:bg-gradient-to-br hover:from-violet-600 hover:to-fuchsia-600 hover:border-violet-400/50 hover:-translate-y-1 transition-all duration-300'
+                          className={`w-11 h-11 flex items-center justify-center rounded-xl bg-[#0B0F11] border border-[#2A3539] ${social.color} ${social.hover} hover:text-white hover:-translate-y-1 transition-all duration-300`}
                         >
 
                           <Icon size={18} />
@@ -326,17 +348,17 @@ const Contact = () => {
 
               {/* Why Work With Me */}
 
-              <div className='relative overflow-hidden bg-gradient-to-br from-[#180e29] to-[#0e0819] border border-violet-400/20 rounded-2xl p-6 md:p-8'>
+              <div className='relative overflow-hidden bg-[#0E1214] border border-[#1D2528] rounded-3xl p-6 md:p-8'>
 
                 <div className='flex items-center gap-3 mb-6'>
 
-                  <div className='w-10 h-10 flex items-center justify-center rounded-lg bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white shadow-[0_0_20px_rgba(168,85,247,0.3)]'>
+                  <div className='w-10 h-10 flex items-center justify-center rounded-lg bg-[#B6FF3B] text-[#07090A]'>
 
                     <FaLightbulb size={17} />
 
                   </div>
 
-                  <h3 className='font-bold text-lg'>
+                  <h3 className={`font-extrabold text-xl tracking-[-0.02em] ${display}`}>
                     Why Work With Me?
                   </h3>
 
@@ -348,10 +370,10 @@ const Contact = () => {
 
                     <div
                       key={i}
-                      className='flex items-center gap-3 text-sm text-violet-200/60'
+                      className='flex items-center gap-3 text-sm text-[#9DB0A7]'
                     >
 
-                      <FaCheckCircle className='text-fuchsia-400 flex-shrink-0' size={14} />
+                      <FaCheckCircle aria-hidden='true' className='text-[#B6FF3B] flex-shrink-0' size={14} />
 
                       {benefit}
 
@@ -371,189 +393,204 @@ const Contact = () => {
 
             <div className='lg:col-span-3'>
 
-              <div className='relative h-full overflow-hidden bg-gradient-to-br from-[#180e29] to-[#0e0819] border border-violet-400/20 rounded-2xl p-6 sm:p-8 md:p-10 shadow-[0_0_40px_rgba(139,92,246,0.07)]'>
+              <div className='relative h-full overflow-hidden bg-[#0E1214] border border-[#1D2528] rounded-3xl'>
 
-                <div className='absolute top-0 right-0 w-60 h-60 bg-fuchsia-500/10 blur-[100px] rounded-full pointer-events-none'></div>
+                <div className='absolute -top-10 right-0 w-60 h-60 bg-[#3BE8FF]/[0.08] blur-[100px] rounded-full pointer-events-none'></div>
 
-
-                {/* Form Heading */}
-
-                <div className='relative flex items-center justify-between gap-4 mb-8'>
-
-                  <div>
-
-                    <p className='text-xs uppercase tracking-[4px] text-violet-300/50 mb-3'>
-                      Send A Message
-                    </p>
-
-                    <h2 className='text-2xl md:text-3xl font-bold'>
-                      Tell Me About Your Project.
-                    </h2>
-
-                  </div>
-
-                  <div className='hidden sm:flex w-12 h-12 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white shadow-[0_0_25px_rgba(168,85,247,0.35)]'>
-
-                    <FaPaperPlane size={19} />
-
-                  </div>
-
+                {/* Window bar */}
+                <div className='relative flex items-center gap-2 px-6 py-4 border-b border-[#1D2528] bg-[#0B0F11]'>
+                  <span className='w-3 h-3 rounded-full bg-[#FF5C7A]'></span>
+                  <span className='w-3 h-3 rounded-full bg-[#FFC857]'></span>
+                  <span className='w-3 h-3 rounded-full bg-[#B6FF3B]'></span>
+                  <span className={`ml-3 text-xs text-[#8FA39A] ${mono}`}>new_message.js</span>
                 </div>
 
+                <div className='relative p-6 sm:p-8 md:p-10'>
 
-                {/* Contact Form */}
+                  {/* Form Heading */}
 
-                <form onSubmit={handleSubmit} className='relative space-y-6'>
-
-
-                  {/* Name and Email */}
-
-                  <div className='grid sm:grid-cols-2 gap-5'>
+                  <div className='flex items-center justify-between gap-4 mb-8'>
 
                     <div>
 
-                      <label className='block text-sm text-violet-100/80 mb-3'>
-                        Your Name *
+                      <p className={`text-xs text-[#8FA39A] mb-3 ${mono}`}>
+                        {'// send_a_message'}
+                      </p>
+
+                      <h2 className={`text-2xl md:text-3xl font-extrabold tracking-[-0.03em] ${display}`}>
+                        Tell Me About Your Project.
+                      </h2>
+
+                    </div>
+
+                    <div className='hidden sm:flex w-12 h-12 flex-shrink-0 items-center justify-center rounded-xl bg-[#B6FF3B] text-[#07090A]'>
+
+                      <FaPaperPlane size={19} />
+
+                    </div>
+
+                  </div>
+
+
+                  {/* Contact Form */}
+
+                  <form onSubmit={handleSubmit} className='space-y-6' noValidate>
+
+
+                    {/* Name and Email */}
+
+                    <div className='grid sm:grid-cols-2 gap-5'>
+
+                      <div>
+
+                        <label htmlFor='contact-name' className={`${labelStyle} mb-3`}>
+                          Your Name *
+                        </label>
+
+                        <input
+                          id='contact-name'
+                          type='text'
+                          placeholder='Enter your name'
+                          maxLength={60}
+                          value={form.name}
+                          onChange={(e) =>
+                            setForm({ ...form, name: e.target.value })
+                          }
+                          className={inputStyle}
+                        />
+
+                      </div>
+
+
+                      <div>
+
+                        <label htmlFor='contact-email' className={`${labelStyle} mb-3`}>
+                          Your Email *
+                        </label>
+
+                        <input
+                          id='contact-email'
+                          type='email'
+                          placeholder='Enter your email'
+                          value={form.email}
+                          onChange={(e) =>
+                            setForm({ ...form, email: e.target.value })
+                          }
+                          className={inputStyle}
+                        />
+
+                      </div>
+
+                    </div>
+
+
+                    {/* Subject */}
+
+                    <div>
+
+                      <label htmlFor='contact-subject' className={`${labelStyle} mb-3`}>
+                        Subject
                       </label>
 
                       <input
+                        id='contact-subject'
                         type='text'
-                        placeholder='Enter your name'
-                        maxLength={60}
-                        value={form.name}
+                        placeholder='What is this about?'
+                        maxLength={100}
+                        value={form.subject}
                         onChange={(e) =>
-                          setForm({ ...form, name: e.target.value })
+                          setForm({ ...form, subject: e.target.value })
                         }
                         className={inputStyle}
                       />
 
                     </div>
 
+
+                    {/* Message */}
 
                     <div>
 
-                      <label className='block text-sm text-violet-100/80 mb-3'>
-                        Your Email *
-                      </label>
+                      <div className='flex items-center justify-between mb-3'>
 
-                      <input
-                        type='email'
-                        placeholder='Enter your email'
-                        value={form.email}
+                        <label htmlFor='contact-message' className={labelStyle}>
+                          Your Message *
+                        </label>
+
+                        <span className={`text-xs text-[#8FA39A] ${mono}`}>
+                          {form.message.length}/800
+                        </span>
+
+                      </div>
+
+                      <textarea
+                        id='contact-message'
+                        rows='6'
+                        maxLength={800}
+                        placeholder='Tell me about your idea or project...'
+                        value={form.message}
                         onChange={(e) =>
-                          setForm({ ...form, email: e.target.value })
+                          setForm({ ...form, message: e.target.value })
                         }
-                        className={inputStyle}
-                      />
+                        className={`${inputStyle} resize-none`}
+                      ></textarea>
 
                     </div>
 
-                  </div>
+
+                    {/* Error */}
+
+                    {error && (
+
+                      <p role='alert' className='text-sm text-[#FF5C7A] bg-[#FF5C7A]/10 border border-[#FF5C7A]/30 rounded-lg p-3'>
+                        {error}
+                      </p>
+
+                    )}
 
 
-                  {/* Subject */}
+                    {/* Success */}
 
-                  <div>
+                    {success && (
 
-                    <label className='block text-sm text-violet-100/80 mb-3'>
-                      Subject
-                    </label>
+                      <div role='status' className='flex items-center gap-3 p-4 bg-[#B6FF3B]/10 border border-[#B6FF3B]/30 rounded-xl text-[#B6FF3B] text-sm'>
 
-                    <input
-                      type='text'
-                      placeholder='What is this about?'
-                      maxLength={100}
-                      value={form.subject}
-                      onChange={(e) =>
-                        setForm({ ...form, subject: e.target.value })
-                      }
-                      className={inputStyle}
-                    />
+                        <FaCheckCircle className='flex-shrink-0' />
 
-                  </div>
+                        Form validated successfully! Connect a backend to receive messages.
+
+                      </div>
+
+                    )}
 
 
-                  {/* Message */}
+                    {/* Submit Button */}
 
-                  <div>
+                    <button
+                      type='submit'
+                      className={`group relative overflow-hidden w-full flex items-center justify-center gap-3 bg-[#B6FF3B] text-[#07090A] font-bold min-h-[56px] py-4 rounded-xl hover:shadow-[0_0_35px_rgba(182,255,59,0.45)] hover:-translate-y-1 transition-all duration-300 active:scale-[0.98] ${mono}`}
+                    >
 
-                    <div className='flex items-center justify-between mb-3'>
+                      <span className='relative z-10 flex items-center gap-3'>
 
-                      <label className='text-sm text-violet-100/80'>
-                        Your Message *
-                      </label>
+                        send_message()
 
-                      <span className='text-xs text-violet-300/40'>
-                        {form.message.length}/800
+                        <FaArrowRight className='group-hover:translate-x-2 transition-transform duration-300' />
+
                       </span>
 
-                    </div>
+                      <span aria-hidden='true' className='absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent group-hover:translate-x-full transition-transform duration-700'></span>
 
-                    <textarea
-                      rows='6'
-                      maxLength={800}
-                      placeholder='Tell me about your idea or project...'
-                      value={form.message}
-                      onChange={(e) =>
-                        setForm({ ...form, message: e.target.value })
-                      }
-                      className={`${inputStyle} resize-none`}
-                    ></textarea>
-
-                  </div>
+                    </button>
 
 
-                  {/* Error */}
-
-                  {error && (
-
-                    <p className='text-sm text-red-400 bg-red-500/10 border border-red-400/20 rounded-lg p-3'>
-                      {error}
+                    <p className={`text-center text-xs text-[#8FA39A] ${mono}`}>
+                      {'// your information will be handled with care.'}
                     </p>
 
-                  )}
+                  </form>
 
-
-                  {/* Success */}
-
-                  {success && (
-
-                    <div className='flex items-center gap-3 p-4 bg-emerald-500/10 border border-emerald-400/20 rounded-xl text-green-400 text-sm'>
-
-                      <FaCheckCircle />
-
-                      Form validated successfully! Connect a backend to receive messages.
-
-                    </div>
-
-                  )}
-
-
-                  {/* Submit Button */}
-
-                  <button
-                    type='submit'
-                    className='group relative overflow-hidden w-full flex items-center justify-center gap-3 bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white font-bold py-4 rounded-xl border border-violet-400/30 shadow-[0_0_25px_rgba(168,85,247,0.3)] hover:shadow-[0_0_40px_rgba(168,85,247,0.5)] hover:-translate-y-1 transition-all duration-300 active:scale-[0.98]'
-                  >
-
-                    <span className='relative z-10 flex items-center gap-3'>
-
-                      Send Message
-
-                      <FaArrowRight className='group-hover:translate-x-2 transition-transform duration-300' />
-
-                    </span>
-
-                    <span className='absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:translate-x-full transition-transform duration-700'></span>
-
-                  </button>
-
-
-                  <p className='text-center text-xs text-violet-300/30'>
-                    Your information will be handled with care.
-                  </p>
-
-                </form>
+                </div>
 
               </div>
 
@@ -565,33 +602,33 @@ const Contact = () => {
 
           {/* Bottom CTA */}
 
-          <div className='relative overflow-hidden mt-16 bg-gradient-to-br from-[#180e29] to-[#0e0819] border border-violet-400/20 rounded-2xl p-8 md:p-12 text-center shadow-[0_0_40px_rgba(139,92,246,0.08)]'>
+          <div className='relative overflow-hidden mt-16 bg-[#0E1214] border border-[#1D2528] rounded-3xl p-8 md:p-14 text-center'>
 
-            <div className='absolute top-0 left-1/2 -translate-x-1/2 w-80 h-40 bg-violet-500/15 blur-[90px] rounded-full pointer-events-none'></div>
+            <div className='absolute -top-20 left-1/2 -translate-x-1/2 w-96 h-60 bg-[#B6FF3B]/[0.14] blur-[90px] rounded-full pointer-events-none'></div>
 
             <div className='relative'>
 
-              <div className='w-14 h-14 flex items-center justify-center bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white rounded-2xl mx-auto mb-6 shadow-[0_0_25px_rgba(168,85,247,0.35)]'>
+              <div className='w-14 h-14 flex items-center justify-center bg-[#B6FF3B] text-[#07090A] rounded-2xl mx-auto mb-6'>
 
                 <FaRocket size={22} />
 
               </div>
 
-              <p className='text-xs uppercase tracking-[4px] text-violet-300/50 mb-4'>
-                Have Something In Mind?
+              <p className={`text-xs text-[#8FA39A] mb-4 ${mono}`}>
+                {'// have something in mind?'}
               </p>
 
-              <h2 className='text-2xl md:text-4xl font-bold'>
+              <h2 className={`text-3xl md:text-5xl font-extrabold tracking-[-0.035em] ${display}`}>
 
                 Let's Make It
 
-                <span className='bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent'>
+                <span className='text-[#B6FF3B]'>
                   {' '}Happen.
                 </span>
 
               </h2>
 
-              <p className='text-violet-200/50 max-w-xl mx-auto mt-4 leading-7'>
+              <p className='text-[#9DB0A7] max-w-xl mx-auto mt-4 leading-7'>
                 Whether you have a business idea, a website project,
                 or simply want to connect, feel free to reach out.
               </p>
@@ -600,23 +637,23 @@ const Contact = () => {
 
                 <a
                   href='mailto:your-email@example.com'
-                  className='flex items-center justify-center gap-3 bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white px-7 py-3.5 rounded-xl font-bold border border-violet-400/30 shadow-[0_0_20px_rgba(168,85,247,0.25)] hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] transition-all duration-300'
+                  className={`flex items-center justify-center gap-3 bg-[#B6FF3B] text-[#07090A] min-h-[52px] px-7 py-3.5 rounded-xl font-bold hover:-translate-y-1 hover:shadow-[0_0_30px_rgba(182,255,59,0.4)] transition-all duration-300 ${mono}`}
                 >
 
                   <FaEnvelope size={15} />
 
-                  Email Me
+                  email_me()
 
                 </a>
 
                 <a
                   href='tel:+92XXXXXXXXXX'
-                  className='flex items-center justify-center gap-3 border border-violet-400/30 text-violet-100 px-7 py-3.5 rounded-xl font-bold bg-violet-500/[0.05] hover:bg-violet-500/15 hover:border-violet-400/60 transition-all duration-300'
+                  className={`flex items-center justify-center gap-3 border border-[#2A3539] text-[#E9F1EC] min-h-[52px] px-7 py-3.5 rounded-xl font-bold bg-white/[0.03] hover:border-[#B6FF3B]/60 transition-all duration-300 ${mono}`}
                 >
 
                   <FaPhoneAlt size={15} />
 
-                  Call Me
+                  call_me()
 
                 </a>
 

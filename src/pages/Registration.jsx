@@ -1,7 +1,5 @@
 
 import React, { useState } from 'react'
-
-
 import {
   FaUser,
   FaEnvelope,
@@ -16,8 +14,10 @@ import {
   FaLinkedin,
   FaPhone,
   FaCalendarAlt,
-  FaVenusMars
+  FaVenusMars,
+  FaTerminal
 } from 'react-icons/fa'
+import { Link } from 'react-router-dom'
 
 const Registration = () => {
   const [showPassword, setShowPassword] = useState(false)
@@ -91,136 +91,173 @@ const Registration = () => {
   ]
 
   const inputStyle =
-    'w-full p-4 pl-12 rounded-xl bg-[#130d20]/80 border border-purple-500/20 text-white placeholder-gray-500 outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/10 transition duration-300'
+    'w-full p-4 pl-12 rounded-lg bg-[#07090A] border border-[#2A3539] text-white placeholder-[#66766E] outline-none focus:border-[#B6FF3B] focus:shadow-[0_0_15px_rgba(182,255,59,0.08)] transition duration-300 font-[JetBrains_Mono,monospace] text-sm'
 
   const labelStyle =
-    'block text-sm font-semibold text-gray-300 mb-3'
+    'block text-sm font-semibold text-[#C3CEC7] mb-3 font-[JetBrains_Mono,monospace]'
+
+  const socialLinks = [
+    { icon: FaGoogle, name: 'Google' },
+    { icon: FaGithub, name: 'GitHub' },
+    { icon: FaLinkedin, name: 'LinkedIn' }
+  ]
 
   return (
-    <>
-    
+    <main className="relative min-h-screen overflow-hidden bg-[#07090A] text-[#E9F1EC] px-5 sm:px-8 py-16 md:py-24">
 
-      <main className="relative min-h-screen overflow-hidden bg-[#0a0612] text-white px-5 sm:px-8 py-16 md:py-24">
+      {/* Background Effects */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-[0.06]"
+        style={{
+          backgroundImage:
+            'linear-gradient(#8FA39A 1px, transparent 1px), linear-gradient(90deg, #8FA39A 1px, transparent 1px)',
+          backgroundSize: '55px 55px'
+        }}
+      />
 
-        {/* Background Effects */}
-        <div className="absolute top-20 left-[-100px] w-80 h-80 bg-purple-700/20 blur-[120px] rounded-full pointer-events-none"></div>
-        <div className="absolute bottom-20 right-[-100px] w-80 h-80 bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none"></div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 w-96 h-96 bg-fuchsia-600/10 blur-[140px] rounded-full pointer-events-none"></div>
+      <div className="absolute top-20 left-[-100px] w-80 h-80 bg-[#B6FF3B]/10 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-20 right-[-100px] w-80 h-80 bg-[#3BE8FF]/10 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#B6FF3B]/5 blur-[140px] rounded-full pointer-events-none" />
 
-        <div className="relative z-10 max-w-[1150px] mx-auto">
+      <div className="relative z-10 max-w-[1250px] mx-auto">
 
-          {/* Page Heading */}
-          <section className="text-center mb-14">
+        {/* Page Heading */}
+        <section className="text-center mb-14">
 
-            <span className="text-xs uppercase tracking-[5px] text-cyan-400">
-              Join Our Community
-            </span>
+          <span className="inline-flex items-center gap-3 text-[10px] sm:text-xs uppercase tracking-[3px] sm:tracking-[5px] text-[#B6FF3B] border border-[#B6FF3B]/30 bg-[#B6FF3B]/5 px-5 py-3 rounded-full font-['JetBrains_Mono',monospace]">
+            <FaTerminal />
+            Join Our Community
+          </span>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black mt-5">
-              Create <span className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">Account.</span>
-            </h1>
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black mt-7 font-['Syne',sans-serif]">
+            Create <span className="text-[#B6FF3B]">Account.</span>
+          </h1>
 
-            <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-cyan-400 mx-auto mt-6 rounded-full"></div>
+          <div className="w-20 h-[3px] bg-gradient-to-r from-[#B6FF3B] to-[#3BE8FF] mx-auto mt-7 rounded-full" />
 
-            <p className="text-gray-400 max-w-xl mx-auto mt-6 text-sm sm:text-base leading-7">
-              Create your account and become part of a creative
-              journey filled with ideas, projects and possibilities.
-            </p>
+          <p className="text-[#8FA39A] max-w-xl mx-auto mt-7 text-sm sm:text-base leading-8 font-['JetBrains_Mono',monospace]">
+            Create your account and become part of a creative journey filled with ideas, projects and possibilities.
+          </p>
 
-          </section>
+        </section>
 
-          {/* Main Grid */}
-          <section className="grid lg:grid-cols-2 gap-7 items-start">
+        {/* Main Grid */}
+        <section className="grid lg:grid-cols-2 gap-7 items-start">
 
-            {/* LEFT SIDE */}
-            <div className="bg-white/[0.04] backdrop-blur-xl border border-purple-500/20 rounded-3xl p-6 sm:p-8 shadow-[0_0_40px_rgba(139,92,246,0.08)]">
+          {/* LEFT SIDE */}
+          <div className="relative bg-[#0E1214]/90 backdrop-blur-xl border border-[#2A3539] rounded-2xl p-6 sm:p-8 shadow-[0_0_40px_rgba(182,255,59,0.03)]">
 
-              <div className="flex items-center gap-4 mb-8">
+            <div className="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-[#B6FF3B] to-transparent" />
 
-                <div className="w-12 h-12 bg-gradient-to-br from-purple-600 to-fuchsia-500 rounded-xl flex items-center justify-center shadow-lg shadow-purple-500/20">
-                  <FaShieldAlt size={21} />
-                </div>
+            <div className="flex items-center gap-4 mb-8">
 
-                <div>
-                  <p className="text-xs text-cyan-400 uppercase tracking-widest">
-                    Why Join Us
-                  </p>
-
-                  <h2 className="text-xl sm:text-2xl font-bold mt-1">
-                    Your New Journey
-                  </h2>
-                </div>
-
+              <div className="w-12 h-12 bg-[#B6FF3B]/10 border border-[#B6FF3B]/30 rounded-xl flex items-center justify-center text-[#B6FF3B]">
+                <FaShieldAlt size={21} />
               </div>
 
-              <div className="bg-gradient-to-br from-purple-600/15 to-cyan-500/5 border border-purple-400/20 rounded-2xl p-6 mb-7">
-
-                <h3 className="text-2xl sm:text-3xl font-black leading-tight">
-                  Build Your
-                  <span className="block bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
-                    Digital Identity.
-                  </span>
-                </h3>
-
-                <p className="text-sm text-gray-400 leading-7 mt-4">
-                  Create your personal account and unlock a better
-                  way to explore, connect and experience digital creativity.
+              <div>
+                <p className="text-[10px] text-[#B6FF3B] uppercase tracking-[3px] font-['JetBrains_Mono',monospace]">
+                  // Why Join Us
                 </p>
 
-              </div>
-
-              <div className="space-y-5">
-
-                <p className="text-xs uppercase tracking-[3px] text-cyan-400">
-                  Membership Benefits
-                </p>
-
-                {benefits.map((item, index) => (
-                  <div key={index} className="flex items-center gap-4">
-
-                    <div className="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-400/20 flex items-center justify-center text-cyan-400">
-                      <FaCheckCircle size={15} />
-                    </div>
-
-                    <p className="text-sm text-gray-300">
-                      {item}
-                    </p>
-
-                  </div>
-                ))}
-
-              </div>
-
-              <div className="mt-10 pt-7 border-t border-white/10 space-y-4">
-
-                <div className="flex items-center gap-3 text-xs text-gray-400">
-                  <FaShieldAlt className="text-cyan-400" />
-                  Your privacy matters to us
-                </div>
-
-                <div className="flex items-center gap-3 text-xs text-gray-400">
-                  <FaCheckCircle className="text-purple-400" />
-                  Simple and secure registration experience
-                </div>
-
+                <h2 className="text-xl sm:text-2xl font-bold mt-1 font-['Syne',sans-serif]">
+                  Your New Journey
+                </h2>
               </div>
 
             </div>
 
-            {/* RIGHT SIDE */}
-            <div className="bg-white/[0.04] backdrop-blur-xl border border-purple-500/20 rounded-3xl p-6 sm:p-8 shadow-[0_0_40px_rgba(139,92,246,0.08)]">
+            {/* Identity Card */}
+            <div className="bg-[#07090A] border border-[#2A3539] rounded-xl p-6 mb-7">
 
+              <span className="text-[#3BE8FF] text-[10px] tracking-widest uppercase font-['JetBrains_Mono',monospace]">
+                &lt; Build / Create / Connect &gt;
+              </span>
+
+              <h3 className="text-2xl sm:text-3xl font-black leading-tight mt-5 font-['Syne',sans-serif]">
+                Build Your
+                <span className="block text-[#B6FF3B]">
+                  Digital Identity.
+                </span>
+              </h3>
+
+              <p className="text-sm text-[#8FA39A] leading-7 mt-4 font-['JetBrains_Mono',monospace]">
+                Create your personal account and unlock a better way to explore, connect and experience digital creativity.
+              </p>
+
+              <div className="mt-6 flex gap-2">
+                <div className="h-1 w-12 rounded-full bg-[#B6FF3B]" />
+                <div className="h-1 w-6 rounded-full bg-[#3BE8FF]" />
+                <div className="h-1 w-3 rounded-full bg-[#FF5C7A]" />
+              </div>
+
+            </div>
+
+            {/* Benefits */}
+            <div className="space-y-5">
+
+              <p className="text-[10px] uppercase tracking-[3px] text-[#3BE8FF] font-['JetBrains_Mono',monospace]">
+                // Membership Benefits
+              </p>
+
+              {benefits.map((item, index) => (
+                <div key={index} className="flex items-center gap-4">
+
+                  <div className="w-9 h-9 rounded-lg bg-[#B6FF3B]/10 border border-[#B6FF3B]/20 flex items-center justify-center text-[#B6FF3B] flex-shrink-0">
+                    <FaCheckCircle size={15} />
+                  </div>
+
+                  <p className="text-sm text-[#C3CEC7]">
+                    {item}
+                  </p>
+
+                </div>
+              ))}
+
+            </div>
+
+            {/* Trust */}
+            <div className="mt-10 pt-7 border-t border-[#2A3539] space-y-4">
+
+              <div className="flex items-center gap-3 text-xs text-[#8FA39A] font-['JetBrains_Mono',monospace]">
+                <FaShieldAlt className="text-[#B6FF3B]" />
+                Your privacy matters to us
+              </div>
+
+              <div className="flex items-center gap-3 text-xs text-[#8FA39A] font-['JetBrains_Mono',monospace]">
+                <FaCheckCircle className="text-[#3BE8FF]" />
+                Simple and secure registration experience
+              </div>
+
+            </div>
+
+          </div>
+
+          {/* RIGHT SIDE: REGISTRATION FORM */}
+          <div className="relative bg-[#0E1214]/90 backdrop-blur-xl border border-[#2A3539] rounded-2xl p-6 sm:p-8 shadow-[0_0_40px_rgba(59,232,255,0.04)] overflow-hidden">
+
+            <div className="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-[#3BE8FF] to-transparent" />
+
+            <div className="absolute -top-24 -right-24 w-56 h-56 bg-[#3BE8FF]/10 blur-[100px] rounded-full pointer-events-none" />
+
+            <div className="relative z-10">
+
+              {/* Form Heading */}
               <div className="text-center mb-9">
 
-                <div className="w-14 h-14 mx-auto bg-gradient-to-br from-purple-600 to-cyan-500 rounded-2xl flex items-center justify-center shadow-lg shadow-purple-500/30">
+                <div className="w-16 h-16 mx-auto bg-[#B6FF3B]/10 border border-[#B6FF3B]/30 rounded-xl flex items-center justify-center text-[#B6FF3B]">
                   <FaUserPlus size={23} />
                 </div>
 
-                <h2 className="text-2xl font-bold mt-5">
-                  Sign Up
+                <p className="text-[10px] text-[#B6FF3B] uppercase tracking-[3px] mt-6 font-['JetBrains_Mono',monospace]">
+                  // New User
+                </p>
+
+                <h2 className="text-3xl font-bold mt-3 font-['Syne',sans-serif]">
+                  Sign <span className="text-[#B6FF3B]">Up.</span>
                 </h2>
 
-                <p className="text-sm text-gray-400 mt-2">
+                <p className="text-sm text-[#8FA39A] mt-3 font-['JetBrains_Mono',monospace]">
                   Fill in your details to create your account.
                 </p>
 
@@ -233,7 +270,7 @@ const Registration = () => {
                   <label className={labelStyle}>Full Name</label>
 
                   <div className="relative">
-                    <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 text-purple-400" />
+                    <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 text-[#B6FF3B]" />
 
                     <input
                       type="text"
@@ -253,7 +290,7 @@ const Registration = () => {
                   <label className={labelStyle}>Username</label>
 
                   <div className="relative">
-                    <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 text-purple-400" />
+                    <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 text-[#B6FF3B]" />
 
                     <input
                       type="text"
@@ -273,7 +310,7 @@ const Registration = () => {
                   <label className={labelStyle}>Email Address</label>
 
                   <div className="relative">
-                    <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-purple-400" />
+                    <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-[#B6FF3B]" />
 
                     <input
                       type="email"
@@ -292,7 +329,7 @@ const Registration = () => {
                   <label className={labelStyle}>Phone Number</label>
 
                   <div className="relative">
-                    <FaPhone className="absolute left-4 top-1/2 -translate-y-1/2 text-purple-400" />
+                    <FaPhone className="absolute left-4 top-1/2 -translate-y-1/2 text-[#B6FF3B]" />
 
                     <input
                       type="tel"
@@ -313,7 +350,7 @@ const Registration = () => {
                     <label className={labelStyle}>Gender</label>
 
                     <div className="relative">
-                      <FaVenusMars className="absolute left-4 top-1/2 -translate-y-1/2 text-purple-400 pointer-events-none" />
+                      <FaVenusMars className="absolute left-4 top-1/2 -translate-y-1/2 text-[#B6FF3B] pointer-events-none" />
 
                       <select
                         name="gender"
@@ -323,9 +360,9 @@ const Registration = () => {
                         className={`${inputStyle} appearance-none`}
                       >
                         <option value="" disabled>Select Gender</option>
-                        <option className="bg-[#130d20]" value="Male">Male</option>
-                        <option className="bg-[#130d20]" value="Female">Female</option>
-                        <option className="bg-[#130d20]" value="Other">Other</option>
+                        <option className="bg-[#0E1214]" value="Male">Male</option>
+                        <option className="bg-[#0E1214]" value="Female">Female</option>
+                        <option className="bg-[#0E1214]" value="Other">Other</option>
                       </select>
                     </div>
                   </div>
@@ -334,7 +371,7 @@ const Registration = () => {
                     <label className={labelStyle}>Date of Birth</label>
 
                     <div className="relative">
-                      <FaCalendarAlt className="absolute left-4 top-1/2 -translate-y-1/2 text-purple-400 pointer-events-none" />
+                      <FaCalendarAlt className="absolute left-4 top-1/2 -translate-y-1/2 text-[#B6FF3B] pointer-events-none" />
 
                       <input
                         type="date"
@@ -355,7 +392,7 @@ const Registration = () => {
                   <label className={labelStyle}>Password</label>
 
                   <div className="relative">
-                    <FaLock className="absolute left-4 top-1/2 -translate-y-1/2 text-purple-400" />
+                    <FaLock className="absolute left-4 top-1/2 -translate-y-1/2 text-[#B6FF3B]" />
 
                     <input
                       type={showPassword ? 'text' : 'password'}
@@ -371,7 +408,8 @@ const Registration = () => {
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-cyan-400 transition"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[#8FA39A] hover:text-[#B6FF3B] transition"
+                      aria-label="Toggle password visibility"
                     >
                       {showPassword ? <FaEyeSlash size={17} /> : <FaEye size={17} />}
                     </button>
@@ -383,7 +421,7 @@ const Registration = () => {
                   <label className={labelStyle}>Confirm Password</label>
 
                   <div className="relative">
-                    <FaLock className="absolute left-4 top-1/2 -translate-y-1/2 text-purple-400" />
+                    <FaLock className="absolute left-4 top-1/2 -translate-y-1/2 text-[#B6FF3B]" />
 
                     <input
                       type={showConfirmPassword ? 'text' : 'password'}
@@ -398,7 +436,8 @@ const Registration = () => {
                     <button
                       type="button"
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-cyan-400 transition"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 text-[#8FA39A] hover:text-[#B6FF3B] transition"
+                      aria-label="Toggle confirm password visibility"
                     >
                       {showConfirmPassword ? <FaEyeSlash size={17} /> : <FaEye size={17} />}
                     </button>
@@ -413,16 +452,16 @@ const Registration = () => {
                     name="terms"
                     checked={form.terms}
                     onChange={handleChange}
-                    className="accent-purple-500 w-4 h-4 mt-1"
+                    className="accent-[#B6FF3B] w-4 h-4 mt-1"
                   />
 
-                  <label className="text-xs text-gray-400 leading-6">
+                  <label className="text-xs text-[#8FA39A] leading-6">
                     I agree to the{' '}
-                    <a href="/terms" className="text-cyan-400 hover:underline">
+                    <a href="/terms" className="text-[#3BE8FF] hover:text-[#B6FF3B]">
                       Terms & Conditions
                     </a>
                     {' '}and{' '}
-                    <a href="/privacy" className="text-cyan-400 hover:underline">
+                    <a href="/privacy" className="text-[#3BE8FF] hover:text-[#B6FF3B]">
                       Privacy Policy
                     </a>.
                   </label>
@@ -431,14 +470,14 @@ const Registration = () => {
 
                 {/* Error */}
                 {error && (
-                  <p role="alert" className="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-lg p-3">
+                  <p role="alert" className="text-sm text-[#FF5C7A] bg-[#FF5C7A]/10 border border-[#FF5C7A]/20 rounded-lg p-3">
                     {error}
                   </p>
                 )}
 
                 {/* Success */}
                 {success && (
-                  <p role="status" className="text-sm text-green-400 bg-green-500/10 border border-green-500/20 rounded-lg p-3">
+                  <p role="status" className="text-sm text-[#B6FF3B] bg-[#B6FF3B]/10 border border-[#B6FF3B]/20 rounded-lg p-3">
                     {success}
                   </p>
                 )}
@@ -446,7 +485,7 @@ const Registration = () => {
                 {/* Submit */}
                 <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-3 bg-gradient-to-r from-purple-600 via-fuchsia-600 to-cyan-500 text-white py-4 rounded-xl font-bold shadow-lg shadow-purple-500/20 hover:shadow-cyan-500/20 hover:-translate-y-1 transition duration-300"
+                  className="w-full flex items-center justify-center gap-3 bg-[#B6FF3B] text-[#07090A] py-4 rounded-lg font-bold hover:bg-[#d0ff80] hover:-translate-y-1 transition duration-300 font-['JetBrains_Mono',monospace]"
                 >
                   Create Account
                   <FaUserPlus />
@@ -455,33 +494,32 @@ const Registration = () => {
               </form>
 
               {/* Login Link */}
-              <p className="text-center text-gray-400 text-sm mt-7">
+              <p className="text-center text-[#8FA39A] text-sm mt-7 font-['JetBrains_Mono',monospace]">
                 Already have an account?{' '}
-                <a href="/login" className="text-cyan-400 font-bold hover:underline">
+                <Link
+                  to="/login"
+                  className="text-[#B6FF3B] font-bold hover:text-[#3BE8FF] transition"
+                >
                   Login Here
-                </a>
+                </Link>
               </p>
 
               {/* Social Registration */}
               <div className="mt-8">
 
                 <div className="flex items-center gap-4">
-                  <div className="flex-1 h-px bg-white/10"></div>
+                  <div className="flex-1 h-px bg-[#2A3539]" />
 
-                  <span className="text-[10px] text-gray-500 uppercase tracking-widest">
+                  <span className="text-[10px] text-[#66766E] uppercase tracking-widest font-['JetBrains_Mono',monospace]">
                     Or continue with
                   </span>
 
-                  <div className="flex-1 h-px bg-white/10"></div>
+                  <div className="flex-1 h-px bg-[#2A3539]" />
                 </div>
 
                 <div className="grid grid-cols-3 gap-3 mt-6">
 
-                  {[
-                    { icon: FaGoogle, name: 'Google' },
-                    { icon: FaGithub, name: 'GitHub' },
-                    { icon: FaLinkedin, name: 'LinkedIn' }
-                  ].map((social) => {
+                  {socialLinks.map((social) => {
                     const Icon = social.icon
 
                     return (
@@ -489,7 +527,7 @@ const Registration = () => {
                         key={social.name}
                         type="button"
                         aria-label={`Continue with ${social.name}`}
-                        className="flex items-center justify-center py-4 rounded-xl bg-purple-500/5 border border-purple-500/20 text-gray-400 hover:bg-purple-500/20 hover:text-cyan-400 hover:border-cyan-400/40 transition duration-300"
+                        className="flex items-center justify-center py-4 rounded-lg bg-[#07090A] border border-[#2A3539] text-[#8FA39A] hover:text-[#B6FF3B] hover:border-[#B6FF3B]/50 hover:-translate-y-1 transition duration-300"
                       >
                         <Icon size={19} />
                       </button>
@@ -500,18 +538,21 @@ const Registration = () => {
 
               </div>
 
+              {/* Footer */}
               <div className="mt-8 text-center">
-                <p className="text-[10px] text-gray-500 uppercase tracking-widest">
+                <p className="text-[10px] text-[#66766E] uppercase tracking-[3px] font-['JetBrains_Mono',monospace]">
                   Designed for a better experience
                 </p>
+
+                <div className="w-12 h-[2px] bg-gradient-to-r from-[#B6FF3B] to-[#3BE8FF] mx-auto mt-4 rounded-full" />
               </div>
 
             </div>
+          </div>
 
-          </section>
-        </div>
-      </main>
-    </>
+        </section>
+      </div>
+    </main>
   )
 }
 
